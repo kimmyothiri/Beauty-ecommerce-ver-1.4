@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+/* -----------------------------------------
+   Tailwind v4 Custom Utilities & Keyframes
+   ----------------------------------------- */
+@utility animate-slide-down {
+  animation: slideDown 0.2s ease;
+}
+
+@utility gradient-text {
+  background: linear-gradient(135deg, #ff6b8b 0%, #ff8fab 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@utility gradient-bg {
+  background: linear-gradient(135deg, #ff6b8b 0%, #ff8fab 100%);
+}
+
+@utility text-gradient {
+  background: linear-gradient(135deg, #ff6b8b 0%, #9b59b6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@utility tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* -----------------------------------------
+   Theme Variables & Global Resets
+   ----------------------------------------- */
+:root {
+  --blue-primary: #2563eb;
+  --blue-light: #3b82f6;
+  --blue-lighter: #60a5fa;
+  --blue-bg: #eff6ff;
+  --blue-border: #bfdbfe;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background: #f4f6f9;
+  color: #333;
+}
+
+/* -----------------------------------------
+   Custom Layout Containers 
+   (Kept because they use custom max-widths)
+   ----------------------------------------- */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.container-fluid {
+  max-width: 100%;
+  padding: 0 24px;
+}
+
+.container-sm {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.container-md {
+  max-width: 768px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.container-lg {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* -----------------------------------------
+   Custom Interactive Component Classes
+   ----------------------------------------- */
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dropdown-menu {
+  animation: slideDown 0.2s ease-out;
+}
+
+.mobile-menu {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.search-bar:focus-within {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* -----------------------------------------
+   Auth Page Custom Styles (Premium Glassmorphism)
+   ----------------------------------------- */
+.auth-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(-45deg, #fef2f2, #fff7ed, #faf5ff, #ffe4e6);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+}
+
+.auth-wrapper::before,
+.auth-wrapper::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(251,207,232,0.4) 0%, rgba(255,255,255,0) 70%);
+  z-index: 0;
+  animation: floatOrb 20s ease-in-out infinite;
+}
+
+.auth-wrapper::before {
+  top: -10%;
+  left: -10%;
+}
+
+.auth-wrapper::after {
+  bottom: -10%;
+  right: -10%;
+  animation-delay: -10s;
+}
+
+.auth-card {
+  position: relative;
+  z-index: 10;
+  max-width: 440px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 20px 40px -15px rgba(219, 39, 119, 0.08), 0 0 0 1px rgba(219, 39, 119, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+/* -----------------------------------------
+   Global CSS Keyframe Animations
+   ----------------------------------------- */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes floatOrb {
+  0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+  50% { transform: translateY(40px) scale(1.1) rotate(180deg); }
+}
+
+/* -----------------------------------------
+   Custom Modern Scrollbars
+   ----------------------------------------- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #3b82f6;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}
+
+/* -----------------------------------------
+   Media Queries
+   ----------------------------------------- */
+@media (max-width: 640px) {
+  .container, .container-fluid {
+    padding: 0 16px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .container {
+    padding: 0 20px;
+  }
+}
